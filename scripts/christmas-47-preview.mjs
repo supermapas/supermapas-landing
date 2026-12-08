@@ -42,7 +42,7 @@ const css = `<style id="sm-natal-47-design">
 .sm-natal-ribbon-note{font-size:10px;font-weight:800;letter-spacing:.1em;color:#e7c878}
 .sm-desktop-hero,.sm-mobile-hero{background:radial-gradient(ellipse at 95% 95%,#e1eee4 0%,transparent 45%),linear-gradient(150deg,#fff,#fcfaf2)!important}
 .sm-dh-header{border-bottom-color:#124d3d22!important}
-.sm-dh-title-accent,.sm-mh-title-line-accent{color:var(--natal-green)!important;-webkit-text-fill-color:var(--natal-green)!important}
+.sm-desktop-hero h1>span,.sm-dh-title-accent,.sm-mh-title-line-accent{color:var(--natal-green)!important;-webkit-text-fill-color:var(--natal-green)!important}
 .sm-hero-offer-badge-v3{background:var(--natal-green)!important;border-color:#e7c878!important;box-shadow:0 8px 24px #092f2717!important}
 .sm-hero-offer-badge-v3 strong{background:var(--natal-orange)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 .sm-hero-offer-badge-v3 span{color:#fff!important;-webkit-text-fill-color:#fff!important}
