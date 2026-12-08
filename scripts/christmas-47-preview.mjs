@@ -1,0 +1,80 @@
+import fs from 'node:fs';
+
+const target = process.argv[2];
+if (!target) throw new Error('Usage: node scripts/christmas-47-preview.mjs <html>');
+let html = fs.readFileSync(target, 'utf8');
+const replace = (before, after, minimum = 1) => {
+  const count = html.split(before).length - 1;
+  if (count < minimum) throw new Error('Missing expected source: ' + before);
+  html = html.split(before).join(after);
+};
+const clock = html.match(/<script id="sm-preview-offer-calendar-clock-v1-runtime">[\s\S]*?<\/script>/)?.[0];
+if (!clock) throw new Error('Daily midnight countdown missing');
+
+// R$47 is 20% of R$235; material reference plus the two bonuses totals R$319.
+replace('70% OFF', '80% OFF', 3);
+replace('70% de desconto', '80% de desconto');
+replace('Setenta por cento de desconto', 'Oitenta por cento de desconto');
+replace('R$ 223,33', 'R$ 235,00', 2);
+replace('R$ 307,33', 'R$ 319,00', 3);
+replace('12x de R$ 6,93', '12x de R$ 4,86');
+replace('12x de R$6,93 ou R$67 à vista', '12x de R$4,86 ou R$47 à vista');
+replace('<div class="sm-offer-value-final"><sup>R$</sup><strong>67</strong><span>,00</span></div>', '<div class="sm-offer-value-final"><sup>R$</sup><strong>47</strong><span>,00</span></div>');
+replace('OFERTA ESPECIAL + 2 BÔNUS', 'NATAL SUPERMAPAS + 2 BÔNUS', 2);
+replace('<span class="sm-offer-value-eyebrow">O QUE VOCÊ RECEBE</span>', '<span class="sm-offer-value-eyebrow">NATAL SUPERMAPAS • SEU PRESENTE PARA ESTUDAR</span>');
+replace('<span class="sm-offer-clear-label">OFERTA VÁLIDA NOS DIAS</span>', '<span class="sm-offer-clear-label">NATAL SUPERMAPAS • 80% OFF</span>');
+replace('QUERO DOMINAR PORTUGUÊS', 'APROVEITAR A OFERTA', 4);
+replace('<div class="sm-dock-inventory">98 Supermapas + 50 Super-Resumos + 190 Supercards</div>', '<div class="sm-dock-inventory"><strong>NATAL SUPERMAPAS</strong><span>98 Supermapas + 2 bônus de presente</span></div>');
+replace('aria-label="Oferta termina hoje"><span>TERMINA HOJE</span>', 'aria-label="Oferta de Natal termina hoje"><span>OFERTA DE NATAL</span>');
+
+const ribbon = '<div class="sm-natal-ribbon" role="note" aria-label="Natal Supermapas, 80% de desconto"><span class="sm-natal-spark" aria-hidden="true">✦</span><strong>NATAL SUPERMAPAS</strong><span class="sm-natal-discount">80% OFF</span><span class="sm-natal-ribbon-note">UM PRESENTE PARA O SEU FUTURO</span></div>';
+for (const kind of ['desktop', 'mobile']) {
+  const section = `<section class="sm-${kind}-hero" id="inicio-${kind}" aria-label="Supermapas de Língua Portuguesa">`;
+  replace(section, section + ribbon);
+}
+
+const css = `<style id="sm-natal-47-design">
+:root{--natal-green:#124d3d;--natal-deep:#092f27;--natal-gold:#e7c878;--natal-orange:linear-gradient(135deg,#f36a2d,#ff7a2f)}
+.sm-natal-ribbon{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:18px;min-height:58px;padding:10px 20px;background:var(--natal-deep);border-bottom:2px solid var(--natal-gold);color:#fff;text-align:center}
+.sm-natal-ribbon strong{font-size:17px;font-weight:950;letter-spacing:.1em;white-space:nowrap;line-height:1.15}
+.sm-natal-spark{font-size:24px;color:var(--natal-gold)}
+.sm-natal-discount{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border-radius:8px;background:var(--natal-orange);color:#fff;font-size:13px;font-weight:950;white-space:nowrap;line-height:1}
+.sm-natal-ribbon-note{font-size:10px;font-weight:800;letter-spacing:.1em;color:#e7c878}
+.sm-desktop-hero,.sm-mobile-hero{background:radial-gradient(ellipse at 95% 95%,#e1eee4 0%,transparent 45%),linear-gradient(150deg,#fff,#fcfaf2)!important}
+.sm-dh-header{border-bottom-color:#124d3d22!important}
+.sm-dh-title-accent,.sm-mh-title-line-accent{color:var(--natal-green)!important;-webkit-text-fill-color:var(--natal-green)!important}
+.sm-hero-offer-badge-v3{background:var(--natal-green)!important;border-color:#e7c878!important;box-shadow:0 8px 24px #092f2717!important}
+.sm-hero-offer-badge-v3 strong{background:var(--natal-orange)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.sm-hero-offer-badge-v3 span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.sm-dh-primary,.sm-mh-cta,.sm-desktop-hero .sm-dh-header .sm-dh-header-cta{background:var(--natal-orange)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 12px 24px #f36a2d30!important}
+.sm-dh-primary b,.sm-mh-cta b{background:#fff!important;color:#d75019!important;-webkit-text-fill-color:#d75019!important}
+.sm-offer-value{background:linear-gradient(180deg,#f6faf6,#fff)!important}
+.sm-offer-value-eyebrow{background:var(--natal-green)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:var(--natal-green)!important;font-size:11px!important;letter-spacing:.06em!important}
+.sm-offer-value-checkout{background:radial-gradient(circle at 98% 0%,#e7c87826,transparent 42%),linear-gradient(145deg,#092f27,#165842)!important;border:1px solid #b99b5766!important;border-top:4px solid var(--natal-gold)!important;box-shadow:0 24px 55px #092f272b!important}
+.sm-offer-clear-label{color:var(--natal-gold)!important;-webkit-text-fill-color:var(--natal-gold)!important;font-weight:950!important;letter-spacing:.06em!important}
+.sm-offer-clear-range,.sm-offer-clear-countdown>div>strong{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.sm-offer-clear-countdown>i{color:var(--natal-gold)!important;-webkit-text-fill-color:var(--natal-gold)!important}
+.sm-offer-clear-countdown small{color:#d3e5da!important;-webkit-text-fill-color:#d3e5da!important}
+.sm-offer-clear-today,.sm-offer-price-today strong{background:var(--natal-gold)!important;color:#092f27!important;-webkit-text-fill-color:#092f27!important;box-shadow:0 6px 16px #0002!important}
+.sm-offer-value-was--total span,.sm-offer-value-was--total s,.sm-offer-value-installments,.sm-offer-value-installments strong,.sm-offer-value-perks strong,.sm-offer-value-perks b,.sm-offer-value-trust,.sm-offer-value-trust span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.sm-offer-value-perks small{color:#d3e5da!important;-webkit-text-fill-color:#d3e5da!important}
+.sm-offer-value-final,.sm-offer-value-final sup,.sm-offer-value-final strong,.sm-offer-value-final>span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.sm-offer-value-cta{background:var(--natal-orange)!important;box-shadow:0 14px 30px #0003!important}
+.sm-sales-dock{background:var(--natal-deep)!important;border-color:#e7c87880!important;box-shadow:0 -6px 24px #092f2726!important}
+.sm-sales-dock .sm-dock-discount{color:#e7c878!important;-webkit-text-fill-color:#e7c878!important}
+.sm-sales-dock .sm-dock-discount strong{background:var(--natal-gold)!important;color:#092f27!important;-webkit-text-fill-color:#092f27!important}
+.sm-sales-dock .sm-dock-inventory{display:flex!important;flex-direction:column!important;gap:3px!important}
+.sm-sales-dock .sm-dock-inventory strong{display:block!important;color:#fff!important;font-size:12px!important;letter-spacing:.04em!important}
+.sm-sales-dock .sm-dock-inventory span{display:block!important;color:#d3e5da!important;font-size:10px!important}
+.sm-sales-dock .sm-dock-urgency span{color:#e7c878!important;-webkit-text-fill-color:#e7c878!important;white-space:normal!important;text-align:center!important;line-height:1.1!important}
+.sm-sales-dock .sm-dock-urgency strong{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.sm-sales-dock .sm-dock-checkout{background:var(--natal-orange)!important;border-color:#f36a2d!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.sm-sales-dock .sm-dock-checkout span,.sm-sales-dock .sm-dock-checkout b{color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media(max-width:820px){.sm-sales-dock .sm-dock-inventory{display:none!important}.sm-sales-dock .sm-dock-urgency span{font-size:7.4px!important;letter-spacing:0!important}.sm-natal-ribbon-note{display:none}}
+@media(max-width:640px){.sm-natal-ribbon{min-height:46px;padding:8px 10px;gap:9px;flex-wrap:nowrap}.sm-natal-ribbon strong{font-size:12px;letter-spacing:.04em}.sm-natal-discount{font-size:10px;padding:6px 8px}.sm-natal-spark{font-size:17px}.sm-hero-offer-badge-v3 span{font-size:10px!important;letter-spacing:0!important}.sm-offer-value-eyebrow{font-size:9px!important;letter-spacing:.025em!important}}
+@media(max-width:360px){.sm-natal-ribbon strong{font-size:11px}.sm-natal-ribbon{gap:7px}.sm-hero-offer-badge-v3 span{font-size:9px!important}}
+</style>`;
+if (html.match(/<script id="sm-preview-offer-calendar-clock-v1-runtime">[\s\S]*?<\/script>/)?.[0] !== clock) throw new Error('Countdown was changed');
+html = html.replace('</head>', '<meta name="robots" content="noindex,nofollow">' + css + '</head>');
+fs.writeFileSync(target, html);
+console.log('Christmas preview: R$47, 12x R$4,86, 80% OFF; R$235 reference and R$319 total; original daily countdown preserved.');
