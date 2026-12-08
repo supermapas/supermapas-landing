@@ -75,6 +75,9 @@ const css = `<style id="sm-natal-47-design">
 @media(max-width:360px){.sm-natal-ribbon strong{font-size:11px}.sm-natal-ribbon{gap:7px}.sm-hero-offer-badge-v3 span{font-size:9px!important}}
 
 /* Red and gold Christmas hierarchy: gold actions always use dark wine text. */
+.sm-mobile-hero .sm-mh-first-line{color:#201d25!important;-webkit-text-fill-color:#201d25!important}
+.sm-offer-value #sm-offer-value-title>span{color:#8b2334!important;-webkit-text-fill-color:#8b2334!important}
+.sm-sales-dock .sm-dock-discount{background:linear-gradient(135deg,#f8dda0,#e7b85d)!important;color:#48131f!important;-webkit-text-fill-color:#48131f!important}
 .sm-natal-discount,.sm-hero-offer-badge-v3 strong{color:#48131f!important;-webkit-text-fill-color:#48131f!important}
 .sm-dh-primary,.sm-mh-cta,.sm-dh-primary span,.sm-mh-cta span,.sm-desktop-hero .sm-dh-header .sm-dh-header-cta,.sm-offer-value-cta,.sm-offer-value-cta span,.sm-offer-value-cta b,.sm-sales-dock .sm-dock-checkout,.sm-sales-dock .sm-dock-checkout span,.sm-sales-dock .sm-dock-checkout b{color:#48131f!important;-webkit-text-fill-color:#48131f!important}
 .sm-dh-primary b,.sm-mh-cta b,.sm-offer-value-cta b{background:#48131f14!important;color:#48131f!important;-webkit-text-fill-color:#48131f!important}
