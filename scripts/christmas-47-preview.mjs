@@ -100,9 +100,10 @@ const css = `<style id="sm-natal-47-design">
 .sm-offer-value #sm-offer-value-title>span,.sm-desktop-hero h1>span,.sm-mh-title-line-accent{color:#d01630!important;-webkit-text-fill-color:#d01630!important}
 .sm-offer-value-eyebrow{background:#cd142e!important;border-color:#cd142e!important}
 .sm-sales-dock{background:linear-gradient(110deg,#b20d23,#d01630)!important;border-color:#e7b85d!important;box-shadow:0 -6px 24px #b20d2326!important}
-.sm-natal-gift-seal{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;color:#f8dda0;max-width:100%}
+.sm-natal-gift-seal{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;color:#f8dda0;max-width:100%}
 .sm-natal-gift-seal svg{width:28px;height:30px;flex:none}
-.sm-natal-gift-seal span{font-size:9px;font-weight:850;letter-spacing:.06em;line-height:1.35;text-align:left;max-width:150px}
+.sm-natal-gift-seal span{font-size:9px;font-weight:850;letter-spacing:.04em;line-height:1;white-space:nowrap;max-width:none;text-align:left}
+@media(max-width:640px){.sm-natal-gift-seal{gap:7px}.sm-natal-gift-seal svg{width:24px;height:26px}.sm-natal-gift-seal span{font-size:8px;letter-spacing:.025em}}
 .sm-offer-clear-label{display:block!important}
 .sm-sales-dock .sm-dock-inventory strong:before{content:"✦ ";color:#f8dda0}
 @media(max-width:1100px){.sm-natal-ornaments{left:-38px;width:145px;opacity:.5}.sm-natal-ribbon:after{right:9px;font-size:19px;letter-spacing:6px}}
