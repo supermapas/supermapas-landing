@@ -27,11 +27,14 @@ replace('QUERO DOMINAR PORTUGUÊS', 'APROVEITAR A OFERTA', 4);
 replace('<div class="sm-dock-inventory">98 Supermapas + 50 Super-Resumos + 190 Supercards</div>', '<div class="sm-dock-inventory"><strong>NATAL SUPERMAPAS</strong><span>98 Supermapas + 2 bônus de presente</span></div>');
 replace('aria-label="Oferta termina hoje"><span>TERMINA HOJE</span>', 'aria-label="Oferta de Natal termina hoje"><span>OFERTA DE NATAL</span>');
 
-const ribbon = '<div class="sm-natal-ribbon" role="note" aria-label="Natal Supermapas, 80% de desconto"><span class="sm-natal-spark" aria-hidden="true">✦</span><strong>NATAL SUPERMAPAS</strong><span class="sm-natal-discount">80% OFF</span><span class="sm-natal-ribbon-note">UM PRESENTE PARA O SEU FUTURO</span></div>';
+const giftIcon = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path d="M5 14h22v14H5zM3 9h26v6H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9v19M16 9C5 10 6 0 11 3c3 2 5 6 5 6Zm0 0C27 10 26 0 21 3c-3 2-5 6-5 6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const ornaments = '<span class="sm-natal-ornaments" aria-hidden="true"><svg viewBox="0 0 190 76" fill="none" focusable="false"><path d="M15 0v22M70 0v40M128 0v16M170 0v35" stroke="#f8dda0" stroke-width="1.2"/><circle cx="15" cy="38" r="15" fill="#f8dda0"/><path d="M2 37h26M15 24c-8 8-8 19 0 28M15 24c8 8 8 19 0 28" stroke="#bf122a" stroke-width="1.4"/><circle cx="70" cy="52" r="11" fill="#ffffff18" stroke="#f8dda0"/><path d="m128 16 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#f8dda0"/><circle cx="170" cy="50" r="14" stroke="#f8dda0" fill="#ffffff12"/><path d="m160 48 10 8 10-8M160 42l10 8 10-8" stroke="#f8dda0" stroke-width="1.4"/></svg></span>';
+const ribbon = '<div class="sm-natal-ribbon" role="note" aria-label="Natal Supermapas, 80% de desconto">'+ornaments+'<span class="sm-natal-spark" aria-hidden="true">'+giftIcon+'</span><strong>NATAL SUPERMAPAS</strong><span class="sm-natal-discount">80% OFF</span><span class="sm-natal-ribbon-note">UM PRESENTE PARA O SEU FUTURO</span></div>';
 for (const kind of ['desktop', 'mobile']) {
   const section = `<section class="sm-${kind}-hero" id="inicio-${kind}" aria-label="Supermapas de Língua Portuguesa">`;
   replace(section, section + ribbon);
 }
+replace('<span class="sm-offer-clear-label">NATAL SUPERMAPAS • 80% OFF</span>', '<div class="sm-natal-gift-seal" aria-hidden="true">'+giftIcon+'<span>UM PRESENTE PARA O SEU FUTURO</span></div><span class="sm-offer-clear-label">NATAL SUPERMAPAS • 80% OFF</span>');
 
 const css = `<style id="sm-natal-47-design">
 :root{--natal-red:#8b2334;--natal-deep:#48131f;--natal-gold:#f0ce83;--natal-button:linear-gradient(135deg,#f8dda0,#e7b85d)}
@@ -84,6 +87,26 @@ const css = `<style id="sm-natal-47-design">
 .sm-sales-dock .sm-dock-checkout{border-color:#e7b85d!important;box-shadow:0 5px 16px #0002!important}
 .sm-sales-dock .sm-dock-whatsapp{background:transparent!important;border:1px solid #f0ce8366!important;color:#f0ce83!important;-webkit-text-fill-color:#f0ce83!important}
 .sm-sales-dock .sm-dock-whatsapp span,.sm-sales-dock .sm-dock-whatsapp svg{color:#f0ce83!important;-webkit-text-fill-color:#f0ce83!important;fill:currentColor!important}
+/* A brighter Christmas red, gold baubles and gift details, with no moving decoration. */
+.sm-natal-ribbon{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#b20d23,#df1734 55%,#bf1029)!important;min-height:66px}
+.sm-natal-ribbon>strong,.sm-natal-ribbon>.sm-natal-spark,.sm-natal-ribbon>.sm-natal-discount,.sm-natal-ribbon>.sm-natal-ribbon-note{position:relative;z-index:1}
+.sm-natal-spark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:30px}
+.sm-natal-spark svg{display:block;width:28px;height:30px}
+.sm-natal-ornaments{position:absolute;left:18px;top:0;width:190px;height:76px;opacity:.8;pointer-events:none;z-index:0}
+.sm-natal-ribbon:after{content:"✦  ·  ✧";position:absolute;right:28px;top:18px;color:#f8dda0;font-size:24px;letter-spacing:12px;pointer-events:none;opacity:.8}
+.sm-hero-offer-badge-v3{background:linear-gradient(120deg,#c6122b,#e31b36)!important;border-color:#e7b85d!important}
+.sm-desktop-hero,.sm-mobile-hero{background:radial-gradient(ellipse at 96% 92%,#fce2dd 0%,transparent 48%),linear-gradient(150deg,#fff,#fffaf0)!important}
+.sm-offer-value-checkout{background:radial-gradient(circle at 100% 0%,#ffd77b25,transparent 38%),linear-gradient(145deg,#cc132c,#aa0b21)!important;border-top-color:#f8dda0!important;box-shadow:0 24px 55px #b20d2329!important}
+.sm-offer-value #sm-offer-value-title>span,.sm-desktop-hero h1>span,.sm-mh-title-line-accent{color:#d01630!important;-webkit-text-fill-color:#d01630!important}
+.sm-offer-value-eyebrow{background:#cd142e!important;border-color:#cd142e!important}
+.sm-sales-dock{background:linear-gradient(110deg,#b20d23,#d01630)!important;border-color:#e7b85d!important;box-shadow:0 -6px 24px #b20d2326!important}
+.sm-natal-gift-seal{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;color:#f8dda0;max-width:100%}
+.sm-natal-gift-seal svg{width:28px;height:30px;flex:none}
+.sm-natal-gift-seal span{font-size:9px;font-weight:850;letter-spacing:.06em;line-height:1.35;text-align:left;max-width:150px}
+.sm-offer-clear-label{display:block!important}
+.sm-sales-dock .sm-dock-inventory strong:before{content:"✦ ";color:#f8dda0}
+@media(max-width:1100px){.sm-natal-ornaments{left:-38px;width:145px;opacity:.5}.sm-natal-ribbon:after{right:9px;font-size:19px;letter-spacing:6px}}
+@media(max-width:820px){.sm-natal-ornaments,.sm-natal-ribbon:after{display:none}.sm-natal-ribbon{min-height:50px}.sm-natal-spark,.sm-natal-spark svg{width:21px;height:24px}}
 </style>`;
 if (html.match(/<script id="sm-preview-offer-calendar-clock-v1-runtime">[\s\S]*?<\/script>/)?.[0] !== clock) throw new Error('Countdown was changed');
 html = html.replace('</head>', '<meta name="robots" content="noindex,nofollow">' + css + '</head>');
