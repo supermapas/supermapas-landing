@@ -108,6 +108,8 @@ const css = `<style id="sm-newyear-47-design">
 .sm-sales-dock .sm-dock-inventory strong:before{content:"✦ ";color:#f8dda0}
 @media(max-width:1100px){.sm-newyear-ornaments{left:-38px;width:145px;opacity:.5}.sm-newyear-ribbon:after{right:9px;font-size:19px;letter-spacing:6px}}
 @media(max-width:820px){.sm-newyear-ornaments,.sm-newyear-ribbon:after{display:none}.sm-newyear-ribbon{min-height:50px}.sm-newyear-spark,.sm-newyear-spark svg{width:21px;height:24px}}
+@media(max-width:640px){.sm-mobile-hero .sm-mh-title-line-accent{white-space:normal!important;max-width:100%!important;line-height:1.05!important;overflow:visible!important;font-size:clamp(22px,6vw,30px)!important}}
+@media(max-width:360px){.sm-mobile-hero .sm-hero-offer-badge-v3 span{font-size:8px!important;letter-spacing:-.02em!important;white-space:nowrap!important;min-width:0!important}}
 </style>`;
 if (html.match(/<script id="sm-preview-offer-calendar-clock-v1-runtime">[\s\S]*?<\/script>/)?.[0] !== clock) throw new Error('Countdown was changed');
 html = html.replace('</head>', '<meta name="robots" content="noindex,nofollow">' + css + '</head>');
