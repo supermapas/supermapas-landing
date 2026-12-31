@@ -37,69 +37,69 @@ for (const kind of ['desktop', 'mobile']) {
 replace('<span class="sm-offer-clear-label">OFERTA DE ANO NOVO • 80% OFF</span>', '<div class="sm-newyear-gift-seal" aria-hidden="true">'+giftIcon+'<span>COMECE O ANO COM MAIS CLAREZA</span></div><span class="sm-offer-clear-label">OFERTA DE ANO NOVO • 80% OFF</span>');
 
 const css = `<style id="sm-newyear-47-design">
-:root{--newyear-red:#8b2334;--newyear-deep:#48131f;--newyear-gold:#f0ce83;--newyear-button:linear-gradient(135deg,#f8dda0,#e7b85d)}
+:root{--newyear-blue:#304d92;--newyear-deep:#111d3d;--newyear-gold:#f0ce83;--newyear-button:linear-gradient(135deg,#f8dda0,#e7b85d)}
 .sm-newyear-ribbon{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:18px;min-height:58px;padding:10px 20px;background:var(--newyear-deep);border-bottom:2px solid var(--newyear-gold);color:#fff;text-align:center}
 .sm-newyear-ribbon strong{font-size:17px;font-weight:950;letter-spacing:.1em;white-space:nowrap;line-height:1.15}
 .sm-newyear-spark{font-size:24px;color:var(--newyear-gold)}
 .sm-newyear-discount{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border-radius:8px;background:var(--newyear-button);color:#fff;font-size:13px;font-weight:950;white-space:nowrap;line-height:1}
 .sm-newyear-ribbon-note{font-size:10px;font-weight:800;letter-spacing:.1em;color:#f0ce83}
-.sm-desktop-hero,.sm-mobile-hero{background:radial-gradient(ellipse at 95% 95%,#f3e3dc 0%,transparent 45%),linear-gradient(150deg,#fff,#fcfaf2)!important}
-.sm-dh-header{border-bottom-color:#8b233422!important}
-.sm-desktop-hero h1>span,.sm-dh-title-accent,.sm-mh-title-line-accent{color:var(--newyear-red)!important;-webkit-text-fill-color:var(--newyear-red)!important}
-.sm-hero-offer-badge-v3{background:var(--newyear-red)!important;border-color:#f0ce83!important;box-shadow:0 8px 24px #48131f17!important}
+.sm-desktop-hero,.sm-mobile-hero{background:radial-gradient(ellipse at 95% 95%,#e6eaf6 0%,transparent 45%),linear-gradient(150deg,#fff,#f7f8fd)!important}
+.sm-dh-header{border-bottom-color:#304d9222!important}
+.sm-desktop-hero h1>span,.sm-dh-title-accent,.sm-mh-title-line-accent{color:var(--newyear-blue)!important;-webkit-text-fill-color:var(--newyear-blue)!important}
+.sm-hero-offer-badge-v3{background:var(--newyear-blue)!important;border-color:#f0ce83!important;box-shadow:0 8px 24px #111d3d17!important}
 .sm-hero-offer-badge-v3 strong{background:var(--newyear-button)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 .sm-hero-offer-badge-v3 span{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .sm-dh-primary,.sm-mh-cta,.sm-desktop-hero .sm-dh-header .sm-dh-header-cta{background:var(--newyear-button)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 12px 24px #be914b35!important}
-.sm-dh-primary b,.sm-mh-cta b{background:#fff!important;color:#d75019!important;-webkit-text-fill-color:#d75019!important}
-.sm-offer-value{background:linear-gradient(180deg,#fff9f2,#fff)!important}
-.sm-offer-value-eyebrow{background:var(--newyear-red)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:var(--newyear-red)!important;font-size:11px!important;letter-spacing:.06em!important}
-.sm-offer-value-checkout{background:radial-gradient(circle at 98% 0%,#f0ce8326,transparent 42%),linear-gradient(145deg,#48131f,#762132)!important;border:1px solid #c49b5066!important;border-top:4px solid var(--newyear-gold)!important;box-shadow:0 24px 55px #48131f2b!important}
+.sm-dh-primary b,.sm-mh-cta b{background:#fff!important;color:#243b76!important;-webkit-text-fill-color:#243b76!important}
+.sm-offer-value{background:linear-gradient(180deg,#f4f6fc,#fff)!important}
+.sm-offer-value-eyebrow{background:var(--newyear-blue)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:var(--newyear-blue)!important;font-size:11px!important;letter-spacing:.06em!important}
+.sm-offer-value-checkout{background:radial-gradient(circle at 98% 0%,#f0ce8326,transparent 42%),linear-gradient(145deg,#111d3d,#293e78)!important;border:1px solid #c49b5066!important;border-top:4px solid var(--newyear-gold)!important;box-shadow:0 24px 55px #111d3d2b!important}
 .sm-offer-clear-label{color:var(--newyear-gold)!important;-webkit-text-fill-color:var(--newyear-gold)!important;font-weight:950!important;letter-spacing:.06em!important}
 .sm-offer-clear-range,.sm-offer-clear-countdown>div>strong{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .sm-offer-clear-countdown>i{color:var(--newyear-gold)!important;-webkit-text-fill-color:var(--newyear-gold)!important}
-.sm-offer-clear-countdown small{color:#f2dfd6!important;-webkit-text-fill-color:#f2dfd6!important}
-.sm-offer-clear-today,.sm-offer-price-today strong{background:var(--newyear-gold)!important;color:#48131f!important;-webkit-text-fill-color:#48131f!important;box-shadow:0 6px 16px #0002!important}
+.sm-offer-clear-countdown small{color:#dce4f5!important;-webkit-text-fill-color:#dce4f5!important}
+.sm-offer-clear-today,.sm-offer-price-today strong{background:var(--newyear-gold)!important;color:#111d3d!important;-webkit-text-fill-color:#111d3d!important;box-shadow:0 6px 16px #0002!important}
 .sm-offer-value-was--total span,.sm-offer-value-was--total s,.sm-offer-value-installments,.sm-offer-value-installments strong,.sm-offer-value-perks strong,.sm-offer-value-perks b,.sm-offer-value-trust,.sm-offer-value-trust span{color:#fff!important;-webkit-text-fill-color:#fff!important}
-.sm-offer-value-perks small{color:#f2dfd6!important;-webkit-text-fill-color:#f2dfd6!important}
+.sm-offer-value-perks small{color:#dce4f5!important;-webkit-text-fill-color:#dce4f5!important}
 .sm-offer-value-final,.sm-offer-value-final sup,.sm-offer-value-final strong,.sm-offer-value-final>span{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .sm-offer-value-cta{background:var(--newyear-button)!important;box-shadow:0 14px 30px #0003!important}
-.sm-sales-dock{background:var(--newyear-deep)!important;border-color:#f0ce8380!important;box-shadow:0 -6px 24px #48131f26!important}
+.sm-sales-dock{background:var(--newyear-deep)!important;border-color:#f0ce8380!important;box-shadow:0 -6px 24px #111d3d26!important}
 .sm-sales-dock .sm-dock-discount{color:#f0ce83!important;-webkit-text-fill-color:#f0ce83!important}
-.sm-sales-dock .sm-dock-discount strong{background:var(--newyear-gold)!important;color:#48131f!important;-webkit-text-fill-color:#48131f!important}
+.sm-sales-dock .sm-dock-discount strong{background:var(--newyear-gold)!important;color:#111d3d!important;-webkit-text-fill-color:#111d3d!important}
 .sm-sales-dock .sm-dock-inventory{display:flex!important;flex-direction:column!important;gap:3px!important}
 .sm-sales-dock .sm-dock-inventory strong{display:block!important;color:#fff!important;font-size:12px!important;letter-spacing:.04em!important}
-.sm-sales-dock .sm-dock-inventory span{display:block!important;color:#f2dfd6!important;font-size:10px!important}
+.sm-sales-dock .sm-dock-inventory span{display:block!important;color:#dce4f5!important;font-size:10px!important}
 .sm-sales-dock .sm-dock-urgency span{color:#f0ce83!important;-webkit-text-fill-color:#f0ce83!important;white-space:normal!important;text-align:center!important;line-height:1.1!important}
 .sm-sales-dock .sm-dock-urgency strong{color:#fff!important;-webkit-text-fill-color:#fff!important}
-.sm-sales-dock .sm-dock-checkout{background:var(--newyear-button)!important;border-color:#f36a2d!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.sm-sales-dock .sm-dock-checkout{background:var(--newyear-button)!important;border-color:#e7b85d!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 .sm-sales-dock .sm-dock-checkout span,.sm-sales-dock .sm-dock-checkout b{color:#fff!important;-webkit-text-fill-color:#fff!important}
 @media(max-width:820px){.sm-sales-dock .sm-dock-inventory{display:none!important}.sm-sales-dock .sm-dock-urgency span{font-size:7.4px!important;letter-spacing:0!important}.sm-newyear-ribbon-note{display:none}}
 @media(max-width:640px){.sm-newyear-ribbon{min-height:46px;padding:8px 10px;gap:9px;flex-wrap:nowrap}.sm-newyear-ribbon strong{font-size:12px;letter-spacing:.04em}.sm-newyear-discount{font-size:10px;padding:6px 8px}.sm-newyear-spark{font-size:17px}.sm-hero-offer-badge-v3 span{font-size:10px!important;letter-spacing:0!important}.sm-offer-value-eyebrow{font-size:9px!important;letter-spacing:.025em!important}}
 @media(max-width:360px){.sm-newyear-ribbon strong{font-size:11px}.sm-newyear-ribbon{gap:7px}.sm-hero-offer-badge-v3 span{font-size:9px!important}}
 
-/* Red and gold New Year hierarchy: gold actions always use dark wine text. */
+/* Midnight blue and gold New Year hierarchy: gold actions always use dark navy text. */
 .sm-mobile-hero .sm-mh-first-line{color:#201d25!important;-webkit-text-fill-color:#201d25!important}
-.sm-offer-value #sm-offer-value-title>span{color:#8b2334!important;-webkit-text-fill-color:#8b2334!important}
-.sm-sales-dock .sm-dock-discount{background:linear-gradient(135deg,#f8dda0,#e7b85d)!important;color:#48131f!important;-webkit-text-fill-color:#48131f!important}
-.sm-newyear-discount,.sm-hero-offer-badge-v3 strong{color:#48131f!important;-webkit-text-fill-color:#48131f!important}
-.sm-dh-primary,.sm-mh-cta,.sm-dh-primary span,.sm-mh-cta span,.sm-desktop-hero .sm-dh-header .sm-dh-header-cta,.sm-offer-value-cta,.sm-offer-value-cta span,.sm-offer-value-cta b,.sm-sales-dock .sm-dock-checkout,.sm-sales-dock .sm-dock-checkout span,.sm-sales-dock .sm-dock-checkout b{color:#48131f!important;-webkit-text-fill-color:#48131f!important}
-.sm-dh-primary b,.sm-mh-cta b,.sm-offer-value-cta b{background:#48131f14!important;color:#48131f!important;-webkit-text-fill-color:#48131f!important}
+.sm-offer-value #sm-offer-value-title>span{color:#304d92!important;-webkit-text-fill-color:#304d92!important}
+.sm-sales-dock .sm-dock-discount{background:linear-gradient(135deg,#f8dda0,#e7b85d)!important;color:#111d3d!important;-webkit-text-fill-color:#111d3d!important}
+.sm-newyear-discount,.sm-hero-offer-badge-v3 strong{color:#111d3d!important;-webkit-text-fill-color:#111d3d!important}
+.sm-dh-primary,.sm-mh-cta,.sm-dh-primary span,.sm-mh-cta span,.sm-desktop-hero .sm-dh-header .sm-dh-header-cta,.sm-offer-value-cta,.sm-offer-value-cta span,.sm-offer-value-cta b,.sm-sales-dock .sm-dock-checkout,.sm-sales-dock .sm-dock-checkout span,.sm-sales-dock .sm-dock-checkout b{color:#111d3d!important;-webkit-text-fill-color:#111d3d!important}
+.sm-dh-primary b,.sm-mh-cta b,.sm-offer-value-cta b{background:#111d3d14!important;color:#111d3d!important;-webkit-text-fill-color:#111d3d!important}
 .sm-sales-dock .sm-dock-checkout{border-color:#e7b85d!important;box-shadow:0 5px 16px #0002!important}
 .sm-sales-dock .sm-dock-whatsapp{background:transparent!important;border:1px solid #f0ce8366!important;color:#f0ce83!important;-webkit-text-fill-color:#f0ce83!important}
 .sm-sales-dock .sm-dock-whatsapp span,.sm-sales-dock .sm-dock-whatsapp svg{color:#f0ce83!important;-webkit-text-fill-color:#f0ce83!important;fill:currentColor!important}
-/* A brighter New Year red, gold baubles and gift details, with no moving decoration. */
-.sm-newyear-ribbon{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#b20d23,#df1734 55%,#bf1029)!important;min-height:66px}
+/* Midnight blue, gold fireworks and celebration details, with no moving decoration. */
+.sm-newyear-ribbon{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#142449,#2b4282 55%,#1b2f60)!important;min-height:66px}
 .sm-newyear-ribbon>strong,.sm-newyear-ribbon>.sm-newyear-spark,.sm-newyear-ribbon>.sm-newyear-discount,.sm-newyear-ribbon>.sm-newyear-ribbon-note{position:relative;z-index:1}
 .sm-newyear-spark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:30px}
 .sm-newyear-spark svg{display:block;width:28px;height:30px}
 .sm-newyear-ornaments{position:absolute;left:18px;top:0;width:190px;height:76px;opacity:.8;pointer-events:none;z-index:0}
 .sm-newyear-ribbon:after{content:"✦  ·  ✧";position:absolute;right:28px;top:18px;color:#f8dda0;font-size:24px;letter-spacing:12px;pointer-events:none;opacity:.8}
-.sm-hero-offer-badge-v3{background:linear-gradient(120deg,#c6122b,#e31b36)!important;border-color:#e7b85d!important}
-.sm-desktop-hero,.sm-mobile-hero{background:radial-gradient(ellipse at 96% 92%,#fce2dd 0%,transparent 48%),linear-gradient(150deg,#fff,#fffaf0)!important}
-.sm-offer-value-checkout{background:radial-gradient(circle at 100% 0%,#ffd77b25,transparent 38%),linear-gradient(145deg,#cc132c,#aa0b21)!important;border-top-color:#f8dda0!important;box-shadow:0 24px 55px #b20d2329!important}
-.sm-offer-value #sm-offer-value-title>span,.sm-desktop-hero h1>span,.sm-mh-title-line-accent{color:#d01630!important;-webkit-text-fill-color:#d01630!important}
-.sm-offer-value-eyebrow{background:#cd142e!important;border-color:#cd142e!important}
-.sm-sales-dock{background:linear-gradient(110deg,#b20d23,#d01630)!important;border-color:#e7b85d!important;box-shadow:0 -6px 24px #b20d2326!important}
+.sm-hero-offer-badge-v3{background:linear-gradient(120deg,#20366b,#354f94)!important;border-color:#e7b85d!important}
+.sm-desktop-hero,.sm-mobile-hero{background:radial-gradient(ellipse at 96% 92%,#e4eafa 0%,transparent 48%),linear-gradient(150deg,#fff,#f8f9ff)!important}
+.sm-offer-value-checkout{background:radial-gradient(circle at 100% 0%,#ffd77b25,transparent 38%),linear-gradient(145deg,#243b76,#101d40)!important;border-top-color:#f8dda0!important;box-shadow:0 24px 55px #14244929!important}
+.sm-offer-value #sm-offer-value-title>span,.sm-desktop-hero h1>span,.sm-mh-title-line-accent{color:#304d92!important;-webkit-text-fill-color:#304d92!important}
+.sm-offer-value-eyebrow{background:#243b76!important;border-color:#243b76!important}
+.sm-sales-dock{background:linear-gradient(110deg,#142449,#304d92)!important;border-color:#e7b85d!important;box-shadow:0 -6px 24px #14244926!important}
 .sm-newyear-gift-seal{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;color:#f8dda0;max-width:100%}
 .sm-newyear-gift-seal svg{width:28px;height:30px;flex:none}
 .sm-newyear-gift-seal span{font-size:9px;font-weight:850;letter-spacing:.04em;line-height:1;white-space:nowrap;max-width:none;text-align:left}
