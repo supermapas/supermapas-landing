@@ -106,6 +106,7 @@ const css = `<style id="sm-study-47-design">
 @media(max-width:640px){.sm-mobile-hero .sm-mh-title-line-accent{white-space:normal!important;max-width:100%!important;line-height:1.05!important;overflow:visible!important;font-size:clamp(22px,6vw,30px)!important}}
 @media(max-width:360px){.sm-mobile-hero .sm-hero-offer-badge-v3 span{font-size:8px!important;letter-spacing:-.02em!important;white-space:nowrap!important;min-width:0!important}}
 /* Use the space above the offer for a clearer title, date and countdown. */
+@media(max-width:820px){.sm-offer-value-layout{grid-template-columns:minmax(0,1fr)!important;min-width:0!important}.sm-offer-value-layout>*{box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important}.sm-offer-value-bridge p{max-width:100%!important;white-space:normal!important}}
 .sm-offer-value-checkout .sm-offer-clear-label{font-size:13px!important;line-height:1.2!important;letter-spacing:.055em!important}
 .sm-offer-value-checkout .sm-offer-clear-range{font-size:28px!important;line-height:1.12!important}
 .sm-offer-value-checkout .sm-offer-clear-countdown>div>strong{font-size:56px!important}
