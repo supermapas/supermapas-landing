@@ -34,7 +34,6 @@ for (const kind of ['desktop', 'mobile']) {
   const section = `<section class="sm-${kind}-hero" id="inicio-${kind}" aria-label="Supermapas de Língua Portuguesa">`;
   replace(section, section + ribbon);
 }
-replace('<span class="sm-offer-clear-label">VOLTA AOS ESTUDOS • 70% OFF</span>', '<div class="sm-study-gift-seal" aria-hidden="true">'+giftIcon+'<span>RETOME COM MAIS CLAREZA</span></div><span class="sm-offer-clear-label">VOLTA AOS ESTUDOS • 70% OFF</span>');
 
 const css = `<style id="sm-study-47-design">
 :root{--study-blue:#304d92;--study-deep:#111d3d;--study-gold:#f0ce83;--study-button:linear-gradient(135deg,#f8dda0,#e7b85d)}
@@ -100,16 +99,20 @@ const css = `<style id="sm-study-47-design">
 .sm-offer-value #sm-offer-value-title>span,.sm-desktop-hero h1>span,.sm-mh-title-line-accent{color:#304d92!important;-webkit-text-fill-color:#304d92!important}
 .sm-offer-value-eyebrow{background:#243b76!important;border-color:#243b76!important}
 .sm-sales-dock{background:linear-gradient(110deg,#142449,#304d92)!important;border-color:#e7b85d!important;box-shadow:0 -6px 24px #14244926!important}
-.sm-study-gift-seal{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;color:#f8dda0;max-width:100%}
-.sm-study-gift-seal svg{width:28px;height:30px;flex:none}
-.sm-study-gift-seal span{font-size:9px;font-weight:850;letter-spacing:.04em;line-height:1;white-space:nowrap;max-width:none;text-align:left}
-@media(max-width:640px){.sm-study-gift-seal{gap:7px}.sm-study-gift-seal svg{width:24px;height:26px}.sm-study-gift-seal span{font-size:8px;letter-spacing:.025em}}
 .sm-offer-clear-label{display:block!important}
 .sm-sales-dock .sm-dock-inventory strong:before{content:"✦ ";color:#f8dda0}
 @media(max-width:1100px){.sm-study-ornaments{left:-38px;width:145px;opacity:.5}.sm-study-ribbon:after{right:9px;font-size:19px;letter-spacing:6px}}
 @media(max-width:820px){.sm-study-ornaments,.sm-study-ribbon:after{display:none}.sm-study-ribbon{min-height:50px}.sm-study-spark,.sm-study-spark svg{width:21px;height:24px}}
 @media(max-width:640px){.sm-mobile-hero .sm-mh-title-line-accent{white-space:normal!important;max-width:100%!important;line-height:1.05!important;overflow:visible!important;font-size:clamp(22px,6vw,30px)!important}}
 @media(max-width:360px){.sm-mobile-hero .sm-hero-offer-badge-v3 span{font-size:8px!important;letter-spacing:-.02em!important;white-space:nowrap!important;min-width:0!important}}
+/* Use the space above the offer for a clearer title, date and countdown. */
+.sm-offer-value-checkout .sm-offer-clear-label{font-size:13px!important;line-height:1.2!important;letter-spacing:.055em!important}
+.sm-offer-value-checkout .sm-offer-clear-range{font-size:28px!important;line-height:1.12!important}
+.sm-offer-value-checkout .sm-offer-clear-countdown>div>strong{font-size:56px!important}
+.sm-offer-value-checkout .sm-offer-clear-countdown>div>small{font-size:9px!important}
+.sm-offer-value-checkout .sm-offer-clear-countdown>i{font-size:44px!important}
+@media(max-width:640px){.sm-offer-value-checkout .sm-offer-clear-label{font-size:13px!important;letter-spacing:.025em!important}.sm-offer-value-checkout .sm-offer-clear-range{font-size:clamp(24px,7vw,28px)!important}.sm-offer-value-checkout .sm-offer-clear-countdown{gap:7px!important}.sm-offer-value-checkout .sm-offer-clear-countdown>div{min-width:54px!important}.sm-offer-value-checkout .sm-offer-clear-countdown>div>strong{font-size:clamp(48px,13.5vw,56px)!important}.sm-offer-value-checkout .sm-offer-clear-countdown>i{font-size:39px!important}}
+@media(max-width:360px){.sm-offer-value-checkout .sm-offer-clear-label{font-size:12px!important;letter-spacing:0!important}.sm-offer-value-checkout .sm-offer-clear-countdown{gap:5px!important}.sm-offer-value-checkout .sm-offer-clear-countdown>div{min-width:50px!important}.sm-offer-value-checkout .sm-offer-clear-countdown>i{font-size:36px!important}}
 </style>`;
 if (html.match(/<script id="sm-preview-offer-calendar-clock-v1-runtime">[\s\S]*?<\/script>/)?.[0] !== clock) throw new Error('Countdown was changed');
 html = html.replace('</head>', '<meta name="robots" content="noindex,nofollow">' + css + '</head>');
